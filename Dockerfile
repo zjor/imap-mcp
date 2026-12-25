@@ -1,6 +1,6 @@
 # Multi-stage build: a static binary on a distroless, non-root image.
 # The build stage runs on the build host and cross-compiles for the target.
-FROM --platform=$BUILDPLATFORM golang:1.25.1-alpine AS build
+FROM --platform=$BUILDPLATFORM golang:1.26.12-alpine AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
